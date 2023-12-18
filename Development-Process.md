@@ -14,4 +14,5 @@ There are a few significant problems with the game logic. Firstly, the ball does
 
 ### Testing and demonstration
 
-Towards the end of the development process, as Minh Tran attempted to fix the problems with the game logic, he couldn't test his new code due to the sudden loss of access to the DE2-115 board used for the course. This was because, at the end of the semester, access to the electronics lab that houses the board was locked for all students. Due to oversight on Minh's part, there are no video recordings of the game being played. 
+Towards the end of the development process, as Minh Tran attempted to fix the problems with the game logic, he couldn't test his new code due to the sudden loss of access to the DE2-115 board used for the course. This was because, at the end of the semester, access to the electronics lab that houses the board was locked for all students. Due to oversight on Minh's part, there are no video recordings of the game being played, save for one image of the screen that shows the game area. 
+
