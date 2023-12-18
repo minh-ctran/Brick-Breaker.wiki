@@ -12,7 +12,7 @@ After PLAY, the FSM transitions to the **CHECK_STATUS** state, where the game wi
 
 ## ball.v
 
-This module controls the movement and collision of the ball. It takes in as inputs the x and y coordinates of every other game object, including the paddle and the 6 bricks. When 'rst' goes low, the x and y positions of the ball are initialized at roughly the middle of the paddle. The FSM for this module includes 4 states: START, MOVE, COLLIDE, BOUNCE, DONE, and ERROR.
+This module controls the movement and collision of the ball. It takes in as inputs the x and y coordinates of every other game object, including the paddle and the 6 bricks. When 'rst' goes low, the x and y positions of the ball are initialized at roughly the middle of the paddle. The FSM for this module includes 5 states: START, MOVE, COLLIDE, BOUNCE, DONE, and ERROR.
 
 **START** initializes the speed of the ball, 'dx' and 'dy', along with the various collision flags, including the paddle, the bricks, and the special flags that determine which direction the ball will bounce. START also initializes the 'delay' signal that counts the number of clock cycles and the 'destroyed' signal, will indicate whether the ball has touched the "death zone". 
 
@@ -25,3 +25,15 @@ The **BOUNCE** state will change the movement of the ball according to the flags
 The **DESTROYED** marks the ball as destroyed and this will set off the 'game_over' flag in the brick_breaker.v module.
 
 Finally, the **ERROR** state is an error state in case the state is not one of the "legal" ones. 
+
+## brick.v
+
+This module controls the movement and collision of the bricks. It takes in as inputs the x and y coordinates of the ball. When 'rst' goes low, the x and y positions of the ball are initialized at the specified inputs 'init_x' and 'init_y', and the various flags are initialized at 0. The FSM for this module includes 4 states: EXIST, NOT_EXIST, COLLIDE, and MOVE.
+
+At **EXIST**, the flags 'exist', indicating whether the brick has been destroyed, and 'game_over' are updated depending on the position of the brick relative to the ball and the "death zone". 
+
+**MOVE** controls the downward movement of the brick at a speed of 1 pixel every 50,000,000 clock cycles, which is 1 second when using the 50MHz internal clock of the board. This state checks the condition of 'delay' to determine whether to move the brick; after the brick is moved, 'delay' is set back to 0. 
+
+**NOT_EXIST** is the state that indicates that the brick is destroyed. At this state, the 'exist' signal goes low, and 'delay' is set at 0, as there is now no need to keep track of the clock cycles.
+
+Finally, **COLLIDE** determines whether to transition to **MOVE** or **NOT_EXIST**, depending on whether the brick has been destroyed by the ball.
