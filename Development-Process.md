@@ -16,3 +16,4 @@ There are a few significant problems with the game logic. Firstly, the ball does
 
 Towards the end of the development process, as Minh Tran attempted to fix the problems with the game logic, he couldn't test his new code due to the sudden loss of access to the DE2-115 board used for the course. This was because, at the end of the semester, access to the electronics lab that houses the board was locked for all students. Due to oversight on Minh's part, there are no video recordings of the game being played, save for one image of the screen that shows the game area. 
 
+![291244108-f26dc4b6-9e9e-4a49-b1e3-87fbcd888f77](https://github.com/minh-ctran/Brick-Breaker/assets/113205948/16a3d0b9-a84e-4b4c-af3b-663c7e762a64)
