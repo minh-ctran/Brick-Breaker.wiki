@@ -2,10 +2,26 @@ This Brick Breaker game is divided into 7 Verilog files, each containing one mod
 
 ## brick_breaker.v
 
-This is the top-level module for the game. This module instantiates and connects all the other modules to enable different game data to flow between each other and the game to run. In addition, this module also determines the overall logic for the flow of the game, implemented as a Finite State Machine (FSM). This FSM includes 5 states: START, PLAY, CHECK_STATUS, WIN, and LOSE.
+This is the top-level module for the game. This module instantiates and connects all the other modules to enable different game data to flow between each other and the game to run. In addition, this module also determines the overall logic for the flow of the game, implemented as a Finite State Machine (FSM). This FSM includes 5 states: **START, PLAY, CHECK_STATUS, WIN, and LOSE**.
 
-START is the state every game object is static as the game is idle, waiting for the 'launch' to go high. The 'launch' signal will go high when the 'start' signal, which is pinned to KEY1 on the DE2-115 board, goes low (due to the active low input of the key). Once the 'launch' goes high, the FSM will transition to state PLAY.
+**START** is the state every game object is static as the game is idle, waiting for the 'launch' to go high. The 'launch' signal will go high when the 'start' signal, which is pinned to KEY1 on the DE2-115 board, goes low (due to the active low input of the key). Once the 'launch' goes high, the FSM will transition to state PLAY.
 
-PLAY is the state where most of the game features take place. It is where the bricks descend towards the bottom of the game screen, the ball bounces around the game environment, and the player can move the paddle left or right using 2 buttons on the board, with KEY3 being the left input and KEY2 the right input. 
+**PLAY** is the state where most of the game features take place. It is where the bricks descend towards the bottom of the game screen, the ball bounces around the game environment, and the player can move the paddle left or right using 2 buttons on the board, with KEY3 being the left input and KEY2 the right input. 
 
-After PLAY, the FSM transitions to the CHECK_STATUS state, where the game will check whether the game has been won or lost. If the winning condition is fulfilled (all the bricks are destroyed), the FSM will transition to the WIN state, and the 'victory' signal will go high, indicated by LEDG6 being lit up on the board. On the other hand, if any of the losing conditions are met, the 'game_over' signal will go high, indicated by LEDG5 being lit up on the board. 
+After PLAY, the FSM transitions to the **CHECK_STATUS** state, where the game will check whether the game has been won or lost. If the winning condition is fulfilled (all the bricks are destroyed), the FSM will transition to the **WIN** state, and the 'victory' signal will go high, indicated by LEDG6 being lit up on the board. On the other hand, if any of the losing conditions are met, the FSM will transition to the **LOSE** state, where the 'game_over' signal will go high, indicated by LEDG5 being lit up on the board. 
+
+## ball.v
+
+This module controls the movement and collision of the ball. It takes in as inputs the x and y coordinates of every other game object, including the paddle and the 6 bricks. When 'rst' goes low, the x and y positions of the ball are initialized at roughly the middle of the paddle. The FSM for this module includes 4 states: START, MOVE, COLLIDE, BOUNCE, DONE, and ERROR.
+
+**START** initializes the speed of the ball, 'dx' and 'dy', along with the various collision flags, including the paddle, the bricks, and the special flags that determine which direction the ball will bounce. START also initializes the 'delay' signal that counts the number of clock cycles and the 'destroyed' signal, will indicate whether the ball has touched the "death zone". 
+
+**MOVE** is the state that moves the ball across the game area and resets 'delay' to 0 after 'delay' has reached 25,000,000 clock cycles. Otherwise, 'delay' will simply be incremented by 1. 
+
+**COLLIDE** is the state that detects the collision between the ball and the other objects. Depending on the object and the position that the ball hits, there are several different ways that the movement of the ball changes. If the ball hits either side of an object or either of the side walls, the 'dy' speed will change its sign; if the ball hits the top or bottom of the game object, the 'dx' will switch signs. The paddle is divided into 4 areas and the linear movement of the ball will change its slope depending on which region is hit. 
+
+The **BOUNCE** state will change the movement of the ball according to the flags set during the COLLIDE state.
+
+The **DESTROYED** marks the ball as destroyed and this will set off the 'game_over' flag in the brick_breaker.v module.
+
+Finally, the **ERROR** state is an error state in case the state is not one of the "legal" ones. 
