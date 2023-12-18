@@ -37,3 +37,19 @@ At **EXIST**, the flags 'exist', indicating whether the brick has been destroyed
 **NOT_EXIST** is the state that indicates that the brick is destroyed. At this state, the 'exist' signal goes low, and 'delay' is set at 0, as there is now no need to keep track of the clock cycles.
 
 Finally, **COLLIDE** determines whether to transition to **MOVE** or **NOT_EXIST**, depending on whether the brick has been destroyed by the ball.
+
+## clk_convert.v
+
+This module converts the 50MHz internal clock to the 25MHz clock for the VGA. The code is borrowed from Syd Marino and Gavin Meeker's project. 
+
+## draw.v
+
+This module draws the game object on the VGA screen. The basic structure of this module is borrowed from Syd Marino and Gavin Meeker's project, with major changes to fit the logic of this game. The ball is colored red while the paddle and the bricks are colored white. The ball and paddle are always visible on the screen, while the bricks will disappear once they've been destroyed by the ball. If the winning condition is fulfilled, the game screen will turn white; if a losing condition is fulfilled, the game screen will turn red.
+
+## paddle.v
+
+This module controls the movement of the paddle. It takes 2 inputs, 'left' and 'right', that allow player to move the paddle horizontally, while its vertical position remains fixed near the bottom of the game area. 
+
+## vga_driver.v
+
+This module controls the VGA signals for the monitor. The code is borrowed entirely from Syd Marino and Gavin Meeker's project. 
