@@ -1,1 +1,1 @@
-https://github.com/Gmann620/ECE_287_Final_Project
+VGA driver and draw modules: https://github.com/Gmann620/ECE_287_Final_Project
